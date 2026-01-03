@@ -20,15 +20,14 @@ _________________
 #### Demon (Evil)
 A demon can always kill in some way, usually 1x player per round, at night, except the first night.
 
-#### Citizen (Good)
-Citizens are good, plentiful, and usually have helpful abilities.
-
 #### Minion (Evil)
 Minions are aids to the Demon(s) with abilities that can sabotage or distract. Usually do not know who other minions are.
 
 #### Wanderer (Good)
-Wanders are good, but may have abilities that are haphazard or may accidentally sabotage.
+Wanders are good, but may have abilities that are haphazard or may unknowingly sabotage the good team.
 
+#### Citizen (Good)
+Citizens are good, plentiful, and usually have helpful abilities.
 _________________
 ## Setup
 
@@ -64,3 +63,35 @@ Notable:
 - Mayor
 - Beetlejuice
 
+## Terminology
+
+- Clockkeeper
+    - The curator of the game. This is a non-playing character who facilitates votes, abilities, and the game cycle.
+- Learn
+    - be told secretly by the Clockkeeper
+- Alignment
+    - A player's Alignment is whether they are Good or Evil
+- Town (Town Circle)
+    - The circle of players
+- Adjacent 
+    - sitting in consecutive chairs in the Town Circle. 
+    - sitting on opposite ends of the 'line' of players is considered adjacent (the circle is continuous)
+- Nomination
+    - When a player officially nominates a player for execution, triggering a Town Vote. The nominating player votes yes automatically.
+    - A player can only be nominated once per day.
+- Town Vote
+    - A town vote is when all players vote yay or nay to execute a player
+- Execution
+    - Killed by a Town Vote or other effect named 'Execute'
+- Neighbour
+    - The player sitting next to you on either side
+    - A 'living neighbour' is the nearest living player to you on either side.
+
+
+## Hand Signals
+
+- Close eyes
+- Yes/No
+- Good/Evil
+- Number of players
+- Activate

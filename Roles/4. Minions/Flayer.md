@@ -1,0 +1,1 @@
+Activate: Once per game, kill any player, even if they are protected by another's ability.
