@@ -1,4 +1,4 @@
-##### Start of game:
+##### Start of Game:
 
 The Frommagier is told the number of the largest contiguous group of Citizens.
 

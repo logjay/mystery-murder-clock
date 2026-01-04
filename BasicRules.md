@@ -77,6 +77,8 @@ _____
 - Neighbour
     - The player sitting next to you on either side
     - A 'living neighbour' is the nearest living player to you on either side.
+- Intoxicated
+    - A player's ability is turned off until the end of the next day.
 
 _________________
 ## Setup
