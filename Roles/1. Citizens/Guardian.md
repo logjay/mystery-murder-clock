@@ -1,4 +1,4 @@
-Each night:
+##### Each Night:
 
 Choose one of the following:
 - Select 1 person. They cannot be killed this night.

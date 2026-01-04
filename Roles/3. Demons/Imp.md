@@ -1,4 +1,8 @@
-The Imp is the standard demon.
+##### Each Night:
+
 They may kill 1x per night (except the first).
-They know who their minions are.
-They are told 3x 'Good' roles that are not currently in play.
+
+##### Start of game:
+
+Learn who all minions are.
+Learn 3x 'Good' roles that are not currently in play.

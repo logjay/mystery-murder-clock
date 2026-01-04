@@ -13,4 +13,4 @@ It is highly configurable with various roles, combinations, and customization.
 ## Rules and Tools
 
 See `BasicRules` to start playing or running
-See the `Clockkeeper` directory
+See the `Clockkeeper` directory for directions on running a game.

@@ -1,4 +1,4 @@
-Start of game:
+##### Start of game:
 
 Learn 2 players that are different Role Types.
 

@@ -1,4 +1,6 @@
 The Drunkard believes they are another role.
+The Clockkeeper will show the player a different role instead of the Drunkard.
+
 They may make actions as that role, but those actions have no affect.
 They may gain information as that role, but that info is likely wrong.
 

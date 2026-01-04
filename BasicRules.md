@@ -28,27 +28,16 @@ Wanders are good, but may have abilities that are haphazard or may unknowingly s
 
 #### Citizen (Good)
 Citizens are good, plentiful, and usually have helpful abilities.
-_________________
-## Setup
-
-#### Needed:
-- Circular set of chairs, one per player
-- Pedestal or desk for Clockkeeper
-- Whiteboard accessible to all players
-
-#### Recommended:
-- Background music to disguise footsteps and actions
-- Notepads for taking notes w/o phones
-- Deck of cards or Random.org for assigning roles
-- Tokens or cards for each available role
 
 _________________
 ## Player Rules
 - No peeking
 - No giving up on your team
 - No hard feelings
+
+
 _________________
-## How to win
+## How to Win
 
 #### as a good player
 Kill the demon(s) before there are \< 3 players left
@@ -63,6 +52,8 @@ Notable:
 - Mayor
 - Beetlejuice
 
+
+_____
 ## Terminology
 
 - Clockkeeper
@@ -87,6 +78,20 @@ Notable:
     - The player sitting next to you on either side
     - A 'living neighbour' is the nearest living player to you on either side.
 
+_________________
+## Setup
+
+#### Needed:
+- Circular set of chairs, one per player
+- Pedestal or desk for Clockkeeper
+- Whiteboard accessible to all players
+
+#### Recommended:
+- Background music to disguise footsteps and actions
+- Notepads for taking notes w/o phones
+- Deck of cards or Random.org for assigning roles
+- Tokens or cards for each available role
+_________________
 
 ## Hand Signals
 

@@ -1,4 +1,4 @@
-Start of game:
+##### Start of game:
 
 The Chef is told how many 'distinct evil pairs' are in the game.
 
