@@ -7,7 +7,7 @@ Mystery on The Murder Clock is a social deception/induction game similar to Mafi
 Good players aim to locate the Demons, who are working with their evil minions to kill the village.
 At night the players abilities come to life, and by day they all discuss and intrigue.
 
-It is played with 5+ players and a separate Clockkeeper who curates.
+It is played with 5-20 players and a separate Clockkeeper who curates.
 It is highly configurable with various roles, combinations, and customization.
 
 ## Rules and Tools

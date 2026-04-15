@@ -3,12 +3,12 @@
 _________________
 ## Object of the game
 
-Evil players will try to kill until only a demon remains.
-Good players will try to identify and execute the demon.
+Evil players will try to kill until only a Demon and another remain.
+Good players will try to identify and execute the Demon(s).
 
 The game will cycle through Days and Nights.
-During a Day - dicussions and votes for execution.
-During a Night - abilities and intrigue while nobodys looking
+During Day - player dicussions and votes for execution
+During Night - player abilities and intrigue while nobody's looking
 
 Players are randomly assigned roles from a known pool.
 Each role grants some ability or knowledge.
@@ -21,13 +21,13 @@ _________________
 A demon can always kill in some way, usually 1x player per round, at night, except the first night.
 
 #### Minion (Evil)
-Minions are aids to the Demon(s) with abilities that can sabotage or distract. Usually do not know who other minions are.
+Minions are aids to the Demon(s), with abilities that can sabotage or inhibit.
 
 #### Wanderer (Good)
-Wanders are good, but may have abilities that are haphazard or may unknowingly sabotage the good team.
+Wanderers are Good, but may have abilities that are haphazard or may unknowingly sabotage the Good team.
 
 #### Citizen (Good)
-Citizens are good, plentiful, and usually have helpful abilities.
+Citizens are Good, plentiful, and have helpful abilities.
 
 _________________
 ## Player Rules
@@ -39,45 +39,44 @@ _________________
 _________________
 ## How to Win
 
-#### as a good player
-Kill the demon(s) before there are \< 3 players left
+#### Good
+Kill the demon(s) before there are only 2 players left
 
-#### as an evil player
+#### Evil
 End a day or night with only 2 living players (or with only evil living players) and at least one living Demon
 
-
-##### exceptions
-Some roles may adjust win conditions if present in the game.
-Notable:
+**Exceptions**: Some roles may adjust win conditions if present in the game.
+Examples:
 - Mayor
 - Beetlejuice
+- Narcissist
 
 
 _____
 ## Terminology
 
-- Clockkeeper
+- **Clockkeeper**
     - The curator of the game. This is a non-playing character who facilitates votes, abilities, and the game cycle.
-- Learn
-    - be told secretly by the Clockkeeper
-- Alignment
+- **Learn**
+    - be told secretly by the Clockkeeper, usually at night
+- **Alignment**
     - A player's Alignment is whether they are Good or Evil
-- Town (Town Circle)
+- **Town** *(Town Circle)*
     - The circle of players
-- Adjacent 
+- **Adjacent** 
     - sitting in consecutive chairs in the Town Circle. 
     - sitting on opposite ends of the 'line' of players is considered adjacent (the circle is continuous)
-- Nomination
+- **Nomination**
     - When a player officially nominates a player for execution, triggering a Town Vote. The nominating player votes yes automatically.
     - A player can only be nominated once per day.
-- Town Vote
+- **Town Vote**
     - A town vote is when all players vote yay or nay to execute a player
-- Execution
+- **Execution**
     - Killed by a Town Vote or other effect named 'Execute'
-- Neighbour
+- **Neighbour**
     - The player sitting next to you on either side
     - A 'living neighbour' is the nearest living player to you on either side.
-- Intoxicated
+- **Intoxicated**
     - A player's ability is turned off until the end of the next day.
 
 _________________
