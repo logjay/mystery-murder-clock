@@ -9,43 +9,211 @@
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
   <style>
-    body {
-      max-width: 950px;
-      margin: 0 auto;
-      padding: 24px;
+    :root {
+      color-scheme: light;
       font: 16px/1.55 system-ui, sans-serif;
+      color: #243247;
+      background: #f3f6fb;
+      --accent: #3264a8;
+      --accent-light: #eaf1fb;
+      --border: #dce4ef;
+      --muted: #6d7c90;
     }
-    header { display: flex; gap: 10px; align-items: center; }
-    button { font: inherit; cursor: pointer; }
-    #breadcrumb { margin: 18px 0; overflow-wrap: anywhere; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      color: white;
+      background: linear-gradient(120deg, #315b91, #477da3);
+      border-radius: 14px;
+      box-shadow: 0 5px 18px #24324718;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      background: #ffffff24;
+      font-size: 23px;
+    }
+
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 1.3rem; line-height: 1.25; }
+    .subtitle { margin-top: 3px; color: #e4edf7; font-size: .9rem; }
+
+    .topbar button {
+      padding: 7px 12px;
+      border: 1px solid #ffffff70;
+      border-radius: 8px;
+      color: white;
+      background: #ffffff18;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .topbar button:hover { background: #ffffff30; }
+    .topbar button:disabled { opacity: .5; cursor: default; }
+
+    .panel {
+      margin-bottom: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 3px 12px #2432470b;
+    }
+
+    .panel-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 18px;
+      color: #294b75;
+      background: #eef3fa;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-heading h2 { font-size: 1rem; }
+    .panel-caption { color: var(--muted); font-size: .87rem; }
+
+    #breadcrumb {
+      padding: 11px 18px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
+      font-size: .92rem;
+    }
+
     #breadcrumb button {
-      border: 0; background: none; padding: 0;
-      font: inherit; text-decoration: underline; cursor: pointer;
+      padding: 0;
+      border: 0;
+      color: var(--accent);
+      background: none;
+      font: inherit;
+      cursor: pointer;
     }
-    #status { color: #777; }
-    #listing { list-style: none; padding: 0; }
-    #listing li { border-bottom: 1px solid #8885; }
+
+    #breadcrumb button:hover { text-decoration: underline; }
+
+    #browser-status, #preview-status {
+      padding: 12px 18px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    #listing {
+      margin: 0;
+      padding: 5px 12px 12px;
+      list-style: none;
+    }
+
+    #listing li { margin-top: 4px; }
+
     .item {
-      display: block; padding: 9px 4px; border: 0; background: none;
-      color: inherit; font: inherit; text-align: left; cursor: pointer;
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 8px;
+      color: #2d4058;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
     }
-    .item:hover { text-decoration: underline; }
-    #reader { overflow-wrap: anywhere; }
+
+    .item:hover { background: #f2f6fb; }
+    .item.selected {
+      color: #244e80;
+      background: var(--accent-light);
+      font-weight: 600;
+    }
+
+    #reader {
+      padding: 6px 22px 24px;
+      overflow-wrap: anywhere;
+    }
+
+    #reader h1, #reader h2, #reader h3 { color: #294b75; }
+    #reader a { color: var(--accent); }
     #reader img { max-width: 100%; height: auto; }
-    #reader pre { overflow-x: auto; padding: 12px; background: #8882; }
+    #reader pre {
+      overflow-x: auto;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f5f7fa;
+    }
+    #reader blockquote {
+      margin-left: 0;
+      padding: 2px 14px;
+      border-left: 3px solid #8ba9ce;
+      color: #52647a;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 12px 40px; }
+      .topbar { padding: 15px; }
+      #reader { padding: 4px 16px 20px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <button id="back" type="button">← Back</button>
-    <button id="home" type="button">Home</button>
-    <strong>Markdown browser</strong>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>Markdown library</h1>
+        <p class="subtitle">Browse folders and read notes</p>
+      </div>
+    </div>
+    <div>
+      <button id="back" type="button">← Back</button>
+      <button id="home" type="button">Home</button>
+    </div>
   </header>
 
-  <nav id="breadcrumb" aria-label="Current path"></nav>
-  <p id="status" role="status">Loading file list…</p>
-  <ul id="listing"></ul>
-  <article id="reader"></article>
+  <section class="panel" aria-label="File browser">
+    <div class="panel-heading">
+      <h2>File browser</h2>
+      <span class="panel-caption">Choose a Markdown file to preview it below</span>
+    </div>
+    <nav id="breadcrumb" aria-label="Current path"></nav>
+    <p id="browser-status" role="status">Loading file list…</p>
+    <ul id="listing"></ul>
+  </section>
+
+  <section class="panel" aria-label="Markdown preview">
+    <div class="panel-heading">
+      <h2 id="preview-title">Preview</h2>
+      <span class="panel-caption">Rendered Markdown</span>
+    </div>
+    <p id="preview-status" role="status">Choose a Markdown file from the browser above.</p>
+    <article id="reader"></article>
+  </section>
 
   <script>
     const siteBase = new URL("./", document.baseURI);
@@ -64,7 +232,13 @@
     function go(path) {
       const encoded = path.split("/").filter(Boolean)
         .map(encodeURIComponent).join("/");
-      location.hash = `/${encoded}`;
+      const nextHash = `/${encoded}`;
+
+      if (location.hash === `#${nextHash}`) {
+        render();
+      } else {
+        location.hash = nextHash;
+      }
     }
 
     function parentPath(path) {
@@ -73,17 +247,11 @@
       return parts.join("/");
     }
 
-    function setStatus(text = "") {
-      $("status").textContent = text;
-    }
-
     function renderBreadcrumb(path) {
       const nav = $("breadcrumb");
       nav.replaceChildren();
 
-      const label = document.createElement("span");
-      label.textContent = "Current path: ";
-      nav.append(label);
+      nav.append(document.createTextNode("Current path: "));
 
       const parts = path.split("/").filter(Boolean);
       const isFile = parts.at(-1)?.toLowerCase().endsWith(".md");
@@ -98,6 +266,7 @@
       for (const part of parts) {
         current = current ? `${current}/${part}` : part;
         nav.append(document.createTextNode(" / "));
+
         const button = document.createElement("button");
         button.textContent = part;
         button.onclick = () => go(current);
@@ -109,13 +278,14 @@
       }
     }
 
-    function renderDirectory(path) {
+    function renderDirectory(path, selectedFile = "") {
       const prefix = path ? `${path}/` : "";
       const folders = new Set();
       const files = [];
 
       for (const file of markdownFiles) {
         if (!file.startsWith(prefix)) continue;
+
         const remainder = file.slice(prefix.length);
         const slash = remainder.indexOf("/");
         if (slash >= 0) folders.add(remainder.slice(0, slash));
@@ -135,79 +305,95 @@
       for (const entry of entries) {
         const li = document.createElement("li");
         const button = document.createElement("button");
+        const fullPath = path ? `${path}/${entry.name}` : entry.name;
+
         button.className = "item";
         button.textContent = `${entry.folder ? "📁" : "📄"} ${entry.name}`;
-        button.onclick = () => {
-          const next = path ? `${path}/${entry.name}` : entry.name;
-          go(next);
-        };
+        if (!entry.folder && fullPath === selectedFile) {
+          button.classList.add("selected");
+          button.setAttribute("aria-current", "page");
+        }
+
+        button.onclick = () => go(fullPath);
         li.append(button);
         listing.append(li);
       }
 
-      $("reader").replaceChildren();
-      setStatus(entries.length ? "" : "No Markdown files in this folder.");
+      $("browser-status").textContent =
+        entries.length ? "" : "No Markdown files in this folder.";
     }
 
     async function renderFile(path) {
-      $("listing").replaceChildren();
-      setStatus("Loading Markdown…");
+      $("preview-title").textContent = path.split("/").at(-1);
+      $("preview-status").textContent = "Loading preview…";
+      $("reader").replaceChildren();
 
       try {
         const encodedPath = path.split("/").map(encodeURIComponent).join("/");
         const fileURL = new URL(encodedPath, siteBase);
         const response = await fetch(fileURL);
 
-        if (!response.ok) throw new Error(`Could not load file (HTTP ${response.status}).`);
+        if (!response.ok) {
+          throw new Error(`Could not load file (HTTP ${response.status}).`);
+        }
 
         const markdown = await response.text();
         $("reader").innerHTML = DOMPurify.sanitize(marked.parse(markdown));
 
-        // Make relative images and links resolve from the Markdown file's folder.
+        // Resolve relative images and links from the Markdown file's folder.
         for (const element of $("reader").querySelectorAll("[src], a[href]")) {
           const attribute = element.hasAttribute("src") ? "src" : "href";
           const value = element.getAttribute(attribute);
           if (!value || /^(?:[a-z]+:|\/\/|#)/i.test(value)) continue;
 
           const target = new URL(value, fileURL);
-          if (target.origin === siteBase.origin) {
-            if (attribute === "href" && target.pathname.toLowerCase().endsWith(".md")) {
-              const relative = decodeURIComponent(
-                target.pathname.slice(siteBase.pathname.length)
-              );
-              element.setAttribute("href", `#/${relative.split("/").map(encodeURIComponent).join("/")}`);
-              element.addEventListener("click", event => {
-                event.preventDefault();
-                go(relative);
-              });
-            } else {
-              element.setAttribute(attribute, target.href);
-            }
+          if (target.origin !== siteBase.origin) continue;
+
+          if (
+            attribute === "href" &&
+            target.pathname.toLowerCase().endsWith(".md") &&
+            target.pathname.startsWith(siteBase.pathname)
+          ) {
+            const relative = decodeURIComponent(
+              target.pathname.slice(siteBase.pathname.length)
+            );
+            element.addEventListener("click", event => {
+              event.preventDefault();
+              go(relative);
+            });
+          } else {
+            element.setAttribute(attribute, target.href);
           }
         }
 
-        setStatus("");
+        $("preview-status").textContent = "";
       } catch (error) {
-        $("reader").replaceChildren();
-        setStatus(error.message);
+        $("preview-status").textContent = error.message;
       }
     }
 
     async function render() {
       const path = routePath();
+      const isFile = path.toLowerCase().endsWith(".md");
+      const directory = isFile ? parentPath(path) : path;
+
       renderBreadcrumb(path);
+      renderDirectory(directory, isFile ? path : "");
       $("back").disabled = !path;
 
-      if (path.toLowerCase().endsWith(".md")) {
+      if (isFile) {
         if (!markdownFiles.includes(path)) {
+          $("preview-title").textContent = "Preview";
+          $("preview-status").textContent = "That Markdown file isn’t in the file list.";
           $("reader").replaceChildren();
-          $("listing").replaceChildren();
-          setStatus("That Markdown file isn’t in the file list.");
           return;
         }
         await renderFile(path);
       } else {
-        renderDirectory(path);
+        $("preview-title").textContent = "Preview";
+        $("preview-status").textContent =
+          "Choose a Markdown file from the browser above.";
+        $("reader").replaceChildren();
       }
     }
 
@@ -215,20 +401,28 @@
       const path = routePath();
       if (path) go(parentPath(path));
     };
+
     $("home").onclick = () => go("");
 
     (async () => {
       try {
         const response = await fetch(new URL("content-index.json", siteBase));
-        if (!response.ok) throw new Error(`Could not load file list (HTTP ${response.status}).`);
+        if (!response.ok) {
+          throw new Error(`Could not load file list (HTTP ${response.status}).`);
+        }
 
         markdownFiles = await response.json();
-        if (!Array.isArray(markdownFiles)) {
-          throw new Error("content-index.json must contain a JSON array of file paths.");
+        if (
+          !Array.isArray(markdownFiles) ||
+          !markdownFiles.every(path => typeof path === "string")
+        ) {
+          throw new Error("content-index.json must contain an array of file paths.");
         }
+
+        $("browser-status").textContent = "";
         await render();
       } catch (error) {
-        setStatus(error.message);
+        $("browser-status").textContent = error.message;
       }
     })();
 
