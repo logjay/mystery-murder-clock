@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown browser</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+  <style>
+    body {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 24px;
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    header { display: flex; gap: 10px; align-items: center; }
+    button { font: inherit; cursor: pointer; }
+    #breadcrumb { margin: 18px 0; overflow-wrap: anywhere; }
+    #breadcrumb button {
+      border: 0; background: none; padding: 0;
+      font: inherit; text-decoration: underline; cursor: pointer;
+    }
+    #status { color: #777; }
+    #listing { list-style: none; padding: 0; }
+    #listing li { border-bottom: 1px solid #8885; }
+    .item {
+      display: block; padding: 9px 4px; border: 0; background: none;
+      color: inherit; font: inherit; text-align: left; cursor: pointer;
+    }
+    .item:hover { text-decoration: underline; }
+    #reader { overflow-wrap: anywhere; }
+    #reader img { max-width: 100%; height: auto; }
+    #reader pre { overflow-x: auto; padding: 12px; background: #8882; }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="back" type="button">← Back</button>
+    <button id="home" type="button">Home</button>
+    <strong>Markdown browser</strong>
+  </header>
+
+  <nav id="breadcrumb" aria-label="Current path"></nav>
+  <p id="status" role="status">Loading file list…</p>
+  <ul id="listing"></ul>
+  <article id="reader"></article>
+
+  <script>
+    const siteBase = new URL("./", document.baseURI);
+    const $ = id => document.getElementById(id);
+    let markdownFiles = [];
+
+    function routePath() {
+      const value = location.hash.startsWith("#/") ? location.hash.slice(2) : "";
+      try {
+        return value.split("/").filter(Boolean).map(decodeURIComponent).join("/");
+      } catch {
+        return "";
+      }
+    }
+
+    function go(path) {
+      const encoded = path.split("/").filter(Boolean)
+        .map(encodeURIComponent).join("/");
+      location.hash = `/${encoded}`;
+    }
+
+    function parentPath(path) {
+      const parts = path.split("/").filter(Boolean);
+      parts.pop();
+      return parts.join("/");
+    }
+
+    function setStatus(text = "") {
+      $("status").textContent = text;
+    }
+
+    function renderBreadcrumb(path) {
+      const nav = $("breadcrumb");
+      nav.replaceChildren();
+
+      const label = document.createElement("span");
+      label.textContent = "Current path: ";
+      nav.append(label);
+
+      const parts = path.split("/").filter(Boolean);
+      const isFile = parts.at(-1)?.toLowerCase().endsWith(".md");
+      if (isFile) parts.pop();
+
+      const rootButton = document.createElement("button");
+      rootButton.textContent = "/";
+      rootButton.onclick = () => go("");
+      nav.append(rootButton);
+
+      let current = "";
+      for (const part of parts) {
+        current = current ? `${current}/${part}` : part;
+        nav.append(document.createTextNode(" / "));
+        const button = document.createElement("button");
+        button.textContent = part;
+        button.onclick = () => go(current);
+        nav.append(button);
+      }
+
+      if (isFile) {
+        nav.append(document.createTextNode(` / ${path.split("/").at(-1)}`));
+      }
+    }
+
+    function renderDirectory(path) {
+      const prefix = path ? `${path}/` : "";
+      const folders = new Set();
+      const files = [];
+
+      for (const file of markdownFiles) {
+        if (!file.startsWith(prefix)) continue;
+        const remainder = file.slice(prefix.length);
+        const slash = remainder.indexOf("/");
+        if (slash >= 0) folders.add(remainder.slice(0, slash));
+        else files.push(remainder);
+      }
+
+      const entries = [
+        ...[...folders].sort((a, b) => a.localeCompare(b))
+          .map(name => ({ name, folder: true })),
+        ...files.sort((a, b) => a.localeCompare(b))
+          .map(name => ({ name, folder: false }))
+      ];
+
+      const listing = $("listing");
+      listing.replaceChildren();
+
+      for (const entry of entries) {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.className = "item";
+        button.textContent = `${entry.folder ? "📁" : "📄"} ${entry.name}`;
+        button.onclick = () => {
+          const next = path ? `${path}/${entry.name}` : entry.name;
+          go(next);
+        };
+        li.append(button);
+        listing.append(li);
+      }
+
+      $("reader").replaceChildren();
+      setStatus(entries.length ? "" : "No Markdown files in this folder.");
+    }
+
+    async function renderFile(path) {
+      $("listing").replaceChildren();
+      setStatus("Loading Markdown…");
+
+      try {
+        const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+        const fileURL = new URL(encodedPath, siteBase);
+        const response = await fetch(fileURL);
+
+        if (!response.ok) throw new Error(`Could not load file (HTTP ${response.status}).`);
+
+        const markdown = await response.text();
+        $("reader").innerHTML = DOMPurify.sanitize(marked.parse(markdown));
+
+        // Make relative images and links resolve from the Markdown file's folder.
+        for (const element of $("reader").querySelectorAll("[src], a[href]")) {
+          const attribute = element.hasAttribute("src") ? "src" : "href";
+          const value = element.getAttribute(attribute);
+          if (!value || /^(?:[a-z]+:|\/\/|#)/i.test(value)) continue;
+
+          const target = new URL(value, fileURL);
+          if (target.origin === siteBase.origin) {
+            if (attribute === "href" && target.pathname.toLowerCase().endsWith(".md")) {
+              const relative = decodeURIComponent(
+                target.pathname.slice(siteBase.pathname.length)
+              );
+              element.setAttribute("href", `#/${relative.split("/").map(encodeURIComponent).join("/")}`);
+              element.addEventListener("click", event => {
+                event.preventDefault();
+                go(relative);
+              });
+            } else {
+              element.setAttribute(attribute, target.href);
+            }
+          }
+        }
+
+        setStatus("");
+      } catch (error) {
+        $("reader").replaceChildren();
+        setStatus(error.message);
+      }
+    }
+
+    async function render() {
+      const path = routePath();
+      renderBreadcrumb(path);
+      $("back").disabled = !path;
+
+      if (path.toLowerCase().endsWith(".md")) {
+        if (!markdownFiles.includes(path)) {
+          $("reader").replaceChildren();
+          $("listing").replaceChildren();
+          setStatus("That Markdown file isn’t in the file list.");
+          return;
+        }
+        await renderFile(path);
+      } else {
+        renderDirectory(path);
+      }
+    }
+
+    $("back").onclick = () => {
+      const path = routePath();
+      if (path) go(parentPath(path));
+    };
+    $("home").onclick = () => go("");
+
+    (async () => {
+      try {
+        const response = await fetch(new URL("content-index.json", siteBase));
+        if (!response.ok) throw new Error(`Could not load file list (HTTP ${response.status}).`);
+
+        markdownFiles = await response.json();
+        if (!Array.isArray(markdownFiles)) {
+          throw new Error("content-index.json must contain a JSON array of file paths.");
+        }
+        await render();
+      } catch (error) {
+        setStatus(error.message);
+      }
+    })();
+
+    window.addEventListener("hashchange", render);
+  </script>
+</body>
+</html>
