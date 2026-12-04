@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172554">
   <link rel="icon" href="data:,">
-  <title>Markdown Library</title>
+  <title>Mystery on the Murder Clock</title>
 
   <style>
     :root {
@@ -201,13 +201,13 @@
 
 <body>
   <header>
-    <h1>Markdown Library</h1>
+    <h1>Mystery on the Murder Clock</h1>
   </header>
 
   <div class="layout">
     <main>
       <details id="browser-panel" open>
-        <summary>File browser</summary>
+        <summary>Role browser</summary>
 
         <div class="panel-content">
           <div class="nav-row">
@@ -222,7 +222,7 @@
 
       <section class="preview" aria-live="polite">
         <div id="preview-content">
-          <p class="empty">Choose a Markdown file to preview it here.</p>
+          <p class="empty">Choose a file to preview it here.</p>
         </div>
       </section>
     </main>
@@ -232,15 +232,15 @@
         <summary>Current selection and sharing</summary>
 
         <div class="panel-content">
-          <p id="selection-count">0 files selected</p>
+          <p id="selection-count">0 roles selected</p>
           <ol id="selected-files"></ol>
 
-          <label for="share-code">Selection code</label>
+          <label for="share-code">Combination code</label>
           <input
             id="share-code"
             type="text"
             autocomplete="off"
-            aria-label="Selection code"
+            aria-label="Combination code"
           >
           <button id="copy-code" type="button">Copy code</button>
           <button id="load-code" type="button">Load code</button>
@@ -383,7 +383,7 @@
       const selectedPaths = paths.filter(path => selected.has(path));
 
       document.querySelector("#selection-count").textContent =
-        `${selectedPaths.length} file${selectedPaths.length === 1 ? "" : "s"} selected`;
+        `${selectedPaths.length} role${selectedPaths.length === 1 ? "" : "s"} selected`;
 
       selectedFilesList.replaceChildren();
 
@@ -392,8 +392,8 @@
         const link = document.createElement("a");
 
         link.href = makeAppLink(path);
-        link.textContent = path.split("/").pop();
-        link.title = path;
+        link.textContent = path.split("/").pop().replace(/\.md$/i, "");
+        link.title = path.replace(/\.md$/i, "");
         link.className = `file-link ${colorClassFor(path)}`;
 
         item.append(link);
@@ -524,8 +524,8 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = `file-name ${colorClassFor(file.path)}`;
-        button.textContent = file.name;
-        button.title = file.path;
+        button.textContent = file.name.replace(/\.md$/i, "");
+        button.title = file.path.replace(/\.md$/i, "");
         button.addEventListener("click", () => openMarkdown(file.path));
 
         item.append(checkbox, button);
@@ -547,7 +547,7 @@
       preview.replaceChildren();
 
       const heading = document.createElement("h2");
-      heading.textContent = path;
+      heading.textContent = path.split("/").pop().replace(/\.md$/i, "");
       preview.append(heading);
 
       try {
