@@ -199,7 +199,7 @@
   <section class="panel browser-panel" aria-label="File browser">
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">Repository</p>
+        <p class="eyebrow">Directory</p>
         <h1>Files</h1>
       </div>
     </div>
@@ -212,7 +212,7 @@
     <div class="panel-heading">
       <div>
         <p class="eyebrow">Preview</p>
-        <h2 id="preview-title">Choose a Markdown file</h2>
+        <h2 id="preview-title">Choose a Instructions file</h2>
       </div>
     </div>
     <article id="reader">
@@ -322,9 +322,9 @@
       }
 
       if (clearPreview) {
-        $("preview-title").textContent = "Choose a Markdown file";
+        $("preview-title").textContent = "Choose a Role page";
         $("reader").innerHTML =
-          '<p class="empty-preview">Select a file above to preview it here.</p>';
+          '<p class="empty-preview">Select a Role above to preview it here.</p>';
       }
 
       setStatus(entries.length ? "" : "No Markdown files in this folder.");
