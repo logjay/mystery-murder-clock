@@ -1,0 +1,1 @@
+After the zombie dies, they come back mysteriously the next night, and Learn how many Evil players remain.

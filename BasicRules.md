@@ -70,7 +70,7 @@ _____
     - When a player officially nominates a player for execution, triggering a Town Vote. The nominating player votes yes automatically.
     - A player can only be nominated once per day.
 - **Town Vote**
-    - A town vote is when all players vote yay or nay to execute a player
+    - A town vote is when all players vote yay or nay to execute a player.
 - **Execution**
     - Killed by a Town Vote or other effect named 'Execute'
 - **Neighbour**

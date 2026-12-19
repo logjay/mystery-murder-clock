@@ -4,7 +4,8 @@ The Clairvoyant is shown a True Role that is assigned this game.
 
 ##### Each Night:
 
-They may guess one player. 
-They are told yes or no if that player is currently that role.
+They may guess which player has that True Role and Learn yes or no.
 
-After a correct guess, they are shown 1 more assigned role in the game.
+or
+
+If they guessed correctly on the previous night, they learn a new True Role.

@@ -5,5 +5,5 @@ They may make actions as that role, but those actions have no affect.
 They may gain information as that role, but that info is likely wrong.
 
 
-If the Drunkard is saved by the Nurse 2x in a row, they are sobered.
+If the Nurse removes *Intoxicated* 2x in a row, or uses Savior on the Drunkard, they are sobered.
 They immediately assume the role they believed they were, including gaining new start-of-game information.
