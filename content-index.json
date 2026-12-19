@@ -21,6 +21,7 @@
   "Roles/1. Citizens/Librarian.md",
   "Roles/1. Citizens/Mayor.md",
   "Roles/1. Citizens/Nurse.md",
+  "Roles/1. Citizens/Physician.md",
   "Roles/1. Citizens/Reformed.md",
   "Roles/1. Citizens/Soldier.md",
   "Roles/1. Citizens/Spiritualist.md",
@@ -31,12 +32,16 @@
   "Roles/2. Wanderers/Bartender.md",
   "Roles/2. Wanderers/Butler.md",
   "Roles/2. Wanderers/Drunkard.md",
+  "Roles/2. Wanderers/Gambler.md",
   "Roles/2. Wanderers/Lazlo.md",
   "Roles/2. Wanderers/Nomad.md",
   "Roles/2. Wanderers/Recluse.md",
+  "Roles/2. Wanderers/Zombie.md",
   "Roles/3. Demons/Basic Demon.md",
   "Roles/3. Demons/Beetlejuice.md",
   "Roles/3. Demons/Imp.md",
+  "Roles/3. Demons/Infected.md",
+  "Roles/3. Demons/Rhino.md",
   "Roles/3. Demons/Zombdemon.md",
   "Roles/4. Minions/Flayer.md",
   "Roles/4. Minions/Imperiate.md",
@@ -44,5 +49,6 @@
   "Roles/4. Minions/Masochist.md",
   "Roles/4. Minions/Narcissist.md",
   "Roles/4. Minions/Poisoner.md",
-  "Roles/4. Minions/Suicide Bomber.md"
+  "Roles/4. Minions/Suicide Bomber.md",
+  "Roles/4. Minions/Wedding Crasher.md"
 ]
