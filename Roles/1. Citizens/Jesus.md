@@ -1,5 +1,5 @@
 Jesus does not die the first time they are killed.
 
-They Learn they did not die.
+On the night after they first die, they Learn how many living Evil players remain.
 
 If executed in a Town Vote, the group is told this player did not die.

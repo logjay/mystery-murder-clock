@@ -1,5 +1,5 @@
-The Reformed appears to be a minion to all Evil players.
+The Reformed appears to be a Minion to all Evil players.
 
 ##### Each Night:
 
-Learn 1 of 2 players targetted to die by a Demon.
+Choose 2 players, and Learn if one of them was targeted by a Demon this night.

@@ -50,6 +50,7 @@ Examples:
 - Mayor
 - Beetlejuice
 - Narcissist
+- Patient Zero
 
 
 _____
@@ -61,6 +62,8 @@ _____
     - be told secretly by the Clockkeeper, usually at night
 - **Alignment**
     - A player's Alignment is whether they are Good or Evil
+- **Type**
+    - The specific class of role a person has - Citizen, Wanderer, Minion, Demon
 - **Town** *(Town Circle)*
     - The circle of players
 - **Adjacent** 
@@ -78,7 +81,15 @@ _____
     - A 'living neighbour' is the nearest living player to you on either side.
 - **Intoxicated**
     - A player's ability is turned off until the end of the next day.
-
+- **Priority**
+    - During *Start of Game* or *Each Night* abilities, actions occur in priority order, with lower going first.
+    - Default is 0
+- **Awoke** *(Awaken/Awaking)*
+    - Performed an action during the night
+    - The following does NOT count as Awaking:
+        - A Player who did not use their Activate ability and did not perform any other actions
+        - A Player who chose not to use their *Each Night* ability
+        - A Player who only Learned information
 _________________
 ## Setup
 

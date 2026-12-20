@@ -1,6 +1,6 @@
 When being targeted by a Demon to die, 2/3 chance another random player dies instead.
 
-Alternate Win Condition:
+**Alternate Win Condition:**
 
 If the day ends and:
 - exactly 3 players live,

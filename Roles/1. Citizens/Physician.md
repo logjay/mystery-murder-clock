@@ -4,4 +4,4 @@ Pick 1 player to protect from death that night.
 
 or
 
-Pick 2 players to protect from death that night, and become intoxicated for 1 day/night.
+Pick 2 players to protect from death that night, then become *intoxicated* for the next night.
