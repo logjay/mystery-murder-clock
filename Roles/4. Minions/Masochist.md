@@ -1,7 +1,8 @@
 The Masochist wants to die.
 
-If killed by a Demon:
+**If killed by a Demon**:
 Instead do not Die, and become a Basic Demon.
+Learn you are a Basic Demon.
 
-If executed by Town Vote:
+**If Executed by Town Vote**:
 Learn all Evil living players.
