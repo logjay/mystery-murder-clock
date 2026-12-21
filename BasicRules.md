@@ -18,10 +18,10 @@ _________________
 ## Role basics
 
 #### Demon (Evil)
-A demon can always kill in some way, usually 1x player per round, at night, except the first night.
+A demon can always kill in some way, usually 1x player per round, at night.
 
 #### Minion (Evil)
-Minions are aids to the Demon(s), with abilities that can sabotage or inhibit.
+Minions are aids to the Demon(s), with abilities that usually sabotage or inhibit.
 
 #### Wanderer (Good)
 Wanderers are Good, but may have abilities that are haphazard or may unknowingly sabotage the Good team.
@@ -43,9 +43,9 @@ _________________
 Kill the demon(s) before there are only 2 players left
 
 #### Evil
-End a day or night with only 2 living players (or with only evil living players) and at least one living Demon
+Start a day or night with only 2 living players (or with only evil living players) and a living Demon
 
-**Exceptions**: Some roles may adjust win conditions if present in the game.
+**Exceptions**: Some roles may adjust win conditions.
 Examples:
 - Mayor
 - Beetlejuice
@@ -56,6 +56,7 @@ Examples:
 _____
 ## Terminology
 
+### Players and Roles
 - **Clockkeeper**
     - The curator of the game. This is a non-playing character who facilitates votes, abilities, and the game cycle.
 - **Learn**
@@ -64,28 +65,33 @@ _____
     - A player's Alignment is whether they are Good or Evil
 - **Type**
     - The specific class of role a person has - Citizen, Wanderer, Minion, Demon
+- **Role**
+    - The specific character you are playing (Chef, Imp, Guardian, etc)
+- **Nomination**
+    - When a player officially nominates a player for execution, triggering a Town Vote. The nominating player votes yes automatically.
+    - A player can only be nominated once per day.
+- **Town Vote**
+    - A town vote is when all players vote yay or nay to Execute a player.
+- **Execution** *(Execute)*
+    - Killed by a Town Vote or other effect named 'Execute'
+
+### Gameplay and Abilities
+
 - **Town** *(Town Circle)*
     - The circle of players
 - **Adjacent** 
     - sitting in consecutive chairs in the Town Circle. 
     - sitting on opposite ends of the 'line' of players is considered adjacent (the circle is continuous)
-- **Nomination**
-    - When a player officially nominates a player for execution, triggering a Town Vote. The nominating player votes yes automatically.
-    - A player can only be nominated once per day.
-- **Town Vote**
-    - A town vote is when all players vote yay or nay to execute a player.
-- **Execution**
-    - Killed by a Town Vote or other effect named 'Execute'
 - **Neighbour**
     - The player sitting next to you on either side
-    - A 'living neighbour' is the nearest living player to you on either side.
+    - A 'living Neighbour' is the nearest living player to you on either side.
 - **Intoxicated**
     - A player's ability is turned off until the end of the next day.
 - **Priority**
     - During *Start of Game* or *Each Night* abilities, actions occur in priority order, with lower going first.
     - Default is 0
 - **Awoke** *(Awaken/Awaking)*
-    - Performed an action during the night
+    - Performed a role action during the night
     - The following does NOT count as Awaking:
         - A Player who did not use their Activate ability and did not perform any other actions
         - A Player who chose not to use their *Each Night* ability
@@ -94,15 +100,13 @@ _________________
 ## Setup
 
 #### Needed:
-- Circular set of chairs, one per player
+- Circular set of chairs, one seat per player
 - Pedestal or desk for Clockkeeper
-- Whiteboard accessible to all players
 
 #### Recommended:
 - Background music to disguise footsteps and actions
-- Notepads for taking notes w/o phones
 - Deck of cards or Random.org for assigning roles
-- Tokens or cards for each available role
+- Whiteboard accessible to all players
 _________________
 
 ## Hand Signals
@@ -112,3 +116,5 @@ _________________
 - Good/Evil
 - Number of players
 - Activate
+
+The Clockkeeper need to be able to gesture to specific Roles, silently.

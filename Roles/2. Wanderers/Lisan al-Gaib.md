@@ -5,7 +5,7 @@ They act as this other role, learning full information and acting as they would,
 
 The Lisan al-Gaib has 2 secret triggers they do not know about, with different outcomes. You can only achieve one.
 
-1. *(Lay low in Southern Arrakis)* **Do not Vote in a successful execution and do not Nominate, before you have died.**
+1. *(Lay low in Southern Arrakis)* **Do not Vote in a successful execution before you have died.**
     - Gain "**Each Night:** Learn the Alignment of the Player who Nominated the last Execution"
     - This ability persists while Dead.
 2. *(Become The Voice from the Outer World)* **Nominate a successful Execution with vote count >= # of living Players, or after the nominated player had Nominated you that day.**
