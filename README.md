@@ -1,5 +1,3 @@
-
-
 # Mystery on The Murder Clock
 
 Mystery on The Murder Clock is a social deception/induction game similar to Mafia, Blood on the Clocktower, and One Night Werewolf.
@@ -14,3 +12,5 @@ It is highly configurable with various roles, combinations, and customization.
 
 See `BasicRules` to start playing or running
 See the `Clockkeeper` directory for directions on running a game.
+
+See the [Interactive Page](https://logjay.github.io/mystery-murder-clock/) to get started.
