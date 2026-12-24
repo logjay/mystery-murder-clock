@@ -716,13 +716,17 @@
         const response = await fetch(indexUrl, { cache: "no-store" });
 
         if (!response.ok) {
-          throw new Error(`Could not load content-index.json (${response.status}).`);
+          throw new Error(
+            `Could not load content-index.json (${response.status}).`
+          );
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data) || !data.every(path => typeof path === "string")) {
-          throw new Error("content-index.json must contain an array of Markdown paths.");
+          throw new Error(
+            "content-index.json must contain an array of Markdown paths."
+          );
         }
 
         paths = [...new Set(data)]
@@ -755,17 +759,6 @@
           }
         }
 
-        renderBrowser();
-        updateSelectionPanel();
-
-        if (fileToRestore) {
-          await openMarkdown(fileToRestore);
-        } else {
-          syncUrlState();
-          saveUiState();
-        }
-
-
         const folderFromUrl = params.get("folder");
         const folderToRestore =
           folderFromUrl !== null ? folderFromUrl : savedUiState.folder;
@@ -786,6 +779,15 @@
               ? savedUiState.file
               : "";
 
+        renderBrowser();
+        updateSelectionPanel();
+
+        if (fileToRestore) {
+          await openMarkdown(fileToRestore);
+        } else {
+          syncUrlState();
+          saveUiState();
+        }
       } catch (error) {
         fileList.replaceChildren();
 
