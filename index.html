@@ -196,6 +196,14 @@
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
     }
+    #random-max {
+      width: 100%;
+      margin: .25rem 0 .65rem;
+      padding: .55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: .4rem;
+    }
+
   </style>
 </head>
 
@@ -254,6 +262,23 @@
           <p id="status" role="status"></p>
         </div>
       </details>
+      <details id="random-panel">
+      <summary>Randomizer</summary>
+      <div class="panel-content">
+        <label for="random-max"># Living Players</label>
+        <input
+          id="random-max"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          placeholder="Enter a maximum"
+        >
+        <button id="generate-random" type="button">Generate</button>
+        <p>Result: <output id="random-result" aria-live="polite">—</output></p>
+        <p id="random-error" role="status"></p>
+      </div>
+    </details>
     </aside>
   </div>
 
@@ -615,6 +640,22 @@
         "Shareable link copied."
       );
     });
+
+    document.querySelector("#generate-random").addEventListener("click", () => {
+      const max = Number(document.querySelector("#random-max").value);
+      const result = document.querySelector("#random-result");
+      const error = document.querySelector("#random-error");
+
+      if (!Number.isSafeInteger(max) || max < 1) {
+        result.textContent = "—";
+        error.textContent = "Enter a positive whole-number maximum.";
+        return;
+      }
+
+      error.textContent = "";
+      result.textContent = String(Math.floor(Math.random() * max) + 1);
+    });
+
 
     async function start() {
       try {
