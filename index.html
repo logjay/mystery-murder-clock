@@ -191,7 +191,7 @@
     .folder-color-3 { --folder-color: #2563eb; } /* blue */
     .folder-color-2 { --folder-color: #16a34a; } /* green */
     .folder-color-0 { --folder-color: #dc2626; } /* red */
-    .folder-color-1 { --folder-color: #ea580c; } /* orange */
+    .folder-color-1 { --folder-color: #d8882d; } /* orange */
 
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
@@ -237,7 +237,7 @@
 
     <aside>
       <details id="selection-panel" open>
-        <summary>Current selection and sharing</summary>
+        <summary>Selected Roles</summary>
 
         <div class="panel-content">
           <p id="selection-count">0 roles selected</p>
@@ -252,12 +252,10 @@
           >
           <button id="copy-code" type="button">Copy code</button>
           <button id="load-code" type="button">Load code</button>
-
-          <p class="help">Paste a code here to restore its selection.</p>
-
-          <label for="share-link">Shareable link</label>
-          <input id="share-link" type="text" readonly aria-label="Shareable link">
           <button id="copy-link" type="button">Copy link</button>
+
+          <input id="share-link" type="text" readonly aria-label="Shareable link">
+          
 
           <p id="status" role="status"></p>
         </div>
@@ -275,7 +273,7 @@
           placeholder="Enter a maximum"
         >
         <button id="generate-random" type="button">Generate</button>
-        <p>Result: <output id="random-result" aria-live="polite">—</output></p>
+        Player <output id="random-result" aria-live="polite">—</output>
         <p id="random-error" role="status"></p>
       </div>
     </details>
@@ -303,6 +301,17 @@
     let folderColors = new Map();
     const folderHistory = [];
 
+    let activePath = "";
+    const UI_STATE_KEY = "markdown-library-ui-state-v1";
+
+    const savedUiState = (() => {
+      try {
+        return JSON.parse(sessionStorage.getItem(UI_STATE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    })();
+
     function compareText(a, b) {
       return a < b ? -1 : a > b ? 1 : 0;
     }
@@ -310,6 +319,46 @@
     function setStatus(message) {
       status.textContent = message;
     }
+
+    function saveUiState() {
+      const panels = {};
+
+      document.querySelectorAll("details").forEach(panel => {
+        panels[panel.id] = panel.open;
+      });
+
+      try {
+        sessionStorage.setItem(UI_STATE_KEY, JSON.stringify({
+          folder: currentFolder,
+          file: activePath,
+          panels
+        }));
+      } catch {
+        // The app still works if session storage is unavailable.
+      }
+    }
+
+    function syncUrlState() {
+      const url = new URL(location.href);
+
+      if (currentFolder) url.searchParams.set("folder", currentFolder);
+      else url.searchParams.delete("folder");
+
+      if (activePath) url.searchParams.set("file", activePath);
+      else url.searchParams.delete("file");
+
+      history.replaceState(null, "", url);
+    }
+
+    document.querySelectorAll("details").forEach(panel => {
+      const savedOpen = savedUiState.panels?.[panel.id];
+
+      if (typeof savedOpen === "boolean") {
+        panel.open = savedOpen;
+      }
+
+      panel.addEventListener("toggle", saveUiState);
+    });
 
     function folderUrl(path) {
       const encodedPath = path
@@ -569,6 +618,10 @@
     }
 
     async function openMarkdown(path) {
+      activePath = path;
+      syncUrlState();
+      saveUiState();
+
       preview.replaceChildren();
 
       const heading = document.createElement("h2");
@@ -615,6 +668,7 @@
         selected = decodeSelection(codeInput.value);
         renderBrowser();
         updateSelectionPanel();
+        
         setStatus("Selection loaded.");
       } catch (error) {
         setStatus(error.message);
@@ -704,10 +758,34 @@
         renderBrowser();
         updateSelectionPanel();
 
-        const fileFromUrl = params.get("file");
-        if (fileFromUrl && paths.includes(fileFromUrl)) {
-          await openMarkdown(fileFromUrl);
+        if (fileToRestore) {
+          await openMarkdown(fileToRestore);
+        } else {
+          syncUrlState();
+          saveUiState();
         }
+
+
+        const folderFromUrl = params.get("folder");
+        const folderToRestore =
+          folderFromUrl !== null ? folderFromUrl : savedUiState.folder;
+
+        if (
+          typeof folderToRestore === "string" &&
+          (folderToRestore === "" ||
+            paths.some(path => path.startsWith(`${folderToRestore}/`)))
+        ) {
+          currentFolder = folderToRestore;
+        }
+
+        const fileFromUrl = params.get("file");
+        const fileToRestore =
+          fileFromUrl && paths.includes(fileFromUrl)
+            ? fileFromUrl
+            : paths.includes(savedUiState.file)
+              ? savedUiState.file
+              : "";
+
       } catch (error) {
         fileList.replaceChildren();
 
